@@ -1,0 +1,461 @@
+{
+  "ccm_reference": {
+    "description": "CCM概念空间 500点x23维",
+    "beta0": 500,
+    "beta1": 229,
+    "beta2": 255,
+    "chi": 526,
+    "beta1_median_lifetime": 0.016,
+    "sigma_c": 0.015
+  },
+  "riemann_zeros": {
+    "count": 108,
+    "range": [
+      14.134725141734695,
+      249.6803667046023
+    ],
+    "gap_stats": {
+      "mean": 2.2013611361015664,
+      "std": 1.0575964985182043,
+      "min": 0.7214402834582927,
+      "max": 6.887314497036861
+    }
+  },
+  "embeddings": {
+    "zeros_1d": {
+      "betti": {
+        "0": 107,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 107,
+      "lifetimes": {
+        "0": {
+          "median": 0.030184820294380188,
+          "mean": 0.03377665877864461,
+          "max": 0.10567574203014374,
+          "std": 0.016227267513103435,
+          "P10": 0.01693699173629284,
+          "P90": 0.05383348464965821
+        },
+        "1": null,
+        "2": null
+      }
+    },
+    "zeros_delay2d": {
+      "betti": {
+        "0": 106,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 106,
+      "lifetimes": {
+        "0": {
+          "median": 0.046658964827656746,
+          "mean": 0.049969184440824224,
+          "max": 0.12321431189775467,
+          "std": 0.01702171400320324,
+          "P10": 0.03273376636207104,
+          "P90": 0.07172071933746338
+        },
+        "1": null,
+        "2": null
+      }
+    },
+    "zeros_delay3d": {
+      "betti": {
+        "0": 105,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 105,
+      "lifetimes": {
+        "0": {
+          "median": 0.06000742316246033,
+          "mean": 0.062035871829305374,
+          "max": 0.1507473587989807,
+          "std": 0.018862756020530464,
+          "P10": 0.04253643229603767,
+          "P90": 0.08633319288492204
+        },
+        "1": null,
+        "2": null
+      }
+    },
+    "gaps_1d": {
+      "betti": {
+        "0": 106,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 106,
+      "lifetimes": {
+        "0": {
+          "median": 0.019406549632549286,
+          "mean": 0.055000773248568016,
+          "max": 1.393060564994812,
+          "std": 0.1520893929672472,
+          "P10": 0.0031069781398400664,
+          "P90": 0.08615585416555405
+        },
+        "1": null,
+        "2": null
+      }
+    },
+    "gaps_delay2d": {
+      "betti": {
+        "0": 105,
+        "1": 22,
+        "2": 0
+      },
+      "chi": 83,
+      "lifetimes": {
+        "0": {
+          "median": 0.21255062520503998,
+          "mean": 0.2684564978593872,
+          "max": 2.0765790939331055,
+          "std": 0.28473720600824415,
+          "P10": 0.0662814810872078,
+          "P90": 0.4470635235309603
+        },
+        "1": {
+          "median": 0.07097997516393661,
+          "mean": 0.10266853327100928,
+          "max": 0.40198028087615967,
+          "std": 0.10037406465470121,
+          "P10": 0.0097851499915123,
+          "P90": 0.23748318552970887
+        },
+        "2": null
+      }
+    },
+    "zeros_normalized": {
+      "betti": {
+        "0": 107,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 107,
+      "lifetimes": {
+        "0": {
+          "median": 0.030184820294380188,
+          "mean": 0.03377665877864461,
+          "max": 0.10567574203014374,
+          "std": 0.016227267513103435,
+          "P10": 0.01693699173629284,
+          "P90": 0.05383348464965821
+        },
+        "1": null,
+        "2": null
+      }
+    },
+    "gaps_normalized": {
+      "betti": {
+        "0": 106,
+        "1": 0,
+        "2": 0
+      },
+      "chi": 106,
+      "lifetimes": {
+        "0": {
+          "median": 0.019406549632549286,
+          "mean": 0.055000773248568016,
+          "max": 1.393060564994812,
+          "std": 0.1520893929672472,
+          "P10": 0.0031069781398400664,
+          "P90": 0.08615585416555405
+        },
+        "1": null,
+        "2": null
+      }
+    }
+  },
+  "stability": {
+    "zeros_1d": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      }
+    ],
+    "zeros_delay2d": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 0.2,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 7.6,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 11.2,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 14.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 19.8,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 18.4,
+        "n_trials": 5
+      }
+    ],
+    "zeros_delay3d": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 0.2,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 7.8,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 13.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 24.6,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 33.4,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 35.0,
+        "n_trials": 5
+      }
+    ],
+    "gaps_1d": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      }
+    ],
+    "gaps_delay2d": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.4,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 1.6,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.6,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 2.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 2.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 1.4,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 2.6,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 2.4,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 2.2,
+        "n_trials": 5
+      }
+    ],
+    "gaps_normalized": [
+      {
+        "sigma": 0.001,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.005,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.01,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.02,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.05,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.1,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.2,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 0.5,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      },
+      {
+        "sigma": 1.0,
+        "mean_delta_b1": 0.0,
+        "n_trials": 5
+      }
+    ]
+  },
+  "findings": [
+    "✅ gaps_delay2d: β₁=22个有限寿命空洞 (χ=83)",
+    "   → 寿命中位数=0.070980, 最大=0.401980"
+  ]
+}
