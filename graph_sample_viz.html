@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CCM 边与三角结构可视化</title>
+<style>
+  body { margin:0; background:#0a0e1a; color:#e0e0e0; font-family: 'Courier New', monospace; overflow:hidden; }
+  #info { position:absolute; top:10px; left:10px; z-index:10; background:rgba(10,14,26,0.9); padding:12px 16px; border:1px solid #334; border-radius:8px; font-size:13px; line-height:1.6; max-width:340px; }
+  #info h3 { color:#7fdbff; margin:0 0 8px 0; }
+  #info .stat { color:#ff6b6b; font-weight:bold; }
+  #legend { position:absolute; bottom:10px; left:10px; z-index:10; background:rgba(10,14,26,0.9); padding:10px 14px; border:1px solid #334; border-radius:8px; font-size:12px; }
+  .leg-item { display:flex; align-items:center; margin:3px 0; }
+  .leg-color { width:16px; height:3px; margin-right:8px; border-radius:2px; }
+  svg { width:100vw; height:100vh; }
+  .triangle-fill { fill:rgba(255,107,107,0.08); stroke:rgba(255,107,107,0.25); stroke-width:0.5; }
+  .edge { stroke:rgba(127,219,255,0.2); stroke-width:0.8; }
+  .edge:hover { stroke:rgba(127,219,255,0.7); stroke-width:1.5; }
+  .node { fill:#7fdbff; stroke:#0a0e1a; stroke-width:1; cursor:pointer; transition: fill 0.2s; }
+  .node:hover { fill:#ff6b6b; }
+  .node-label { fill:#aaa; font-size:8px; pointer-events:none; text-anchor:middle; }
+  .tooltip { position:absolute; background:rgba(20,25,40,0.95); border:1px solid #7fdbff; border-radius:6px; padding:8px 12px; font-size:12px; pointer-events:none; display:none; z-index:20; }
+</style>
+</head>
+<body>
+<div id="info">
+  <h3>CCM 概念空间局部结构</h3>
+  <div>节点: <span class="stat" id="nNodes">-</span></div>
+  <div>边: <span class="stat" id="nEdges">-</span></div>
+  <div>三角: <span class="stat" id="nTris">-</span></div>
+  <div style="margin-top:8px;color:#888;font-size:11px">
+    以节点100为中心的50个最近邻<br>
+    边 = 概念空间中距离最近的概念对<br>
+    三角 = 三个概念互相紧密关联
+  </div>
+</div>
+<div id="legend">
+  <div class="leg-item"><div class="leg-color" style="background:rgba(127,219,255,0.3)"></div>边（概念连接）</div>
+  <div class="leg-item"><div class="leg-color" style="background:rgba(255,107,107,0.3);height:8px;width:8px;border-radius:0"></div>三角（稳定结构）</div>
+  <div class="leg-item"><div class="leg-color" style="background:#7fdbff;height:8px;width:8px;border-radius:50%"></div>节点（概念）</div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+<svg id="canvas"></svg>
+<script>
+const data = {"nodes": [{"id": 100, "x": 7.614392341978027, "y": -2.6895728985475107, "label": "N100"}, {"id": 108, "x": 10.520859619324725, "y": -28.24656221530937, "label": "N108"}, {"id": 46, "x": -16.16593200793143, "y": 1.9009862444607528, "label": "N46"}, {"id": 41, "x": -13.41867152000529, "y": 39.417916344760634, "label": "N41"}, {"id": 93, "x": -15.34352070918084, "y": -8.858599467166956, "label": "N93"}, {"id": 106, "x": 16.90079411711845, "y": 7.313428993571318, "label": "N106"}, {"id": 74, "x": 32.598827245283374, "y": 3.537534276362009, "label": "N74"}, {"id": 45, "x": 20.4037997723831, "y": -12.413035007173333, "label": "N45"}, {"id": 109, "x": -12.601756388202942, "y": 2.539010624013391, "label": "N109"}, {"id": 19, "x": 0.6909127392873757, "y": 38.774439672565315, "label": "N19"}, {"id": 97, "x": 0.3304719472856249, "y": 16.75000543848962, "label": "N97"}, {"id": 71, "x": -36.717598978369395, "y": -19.66366497064775, "label": "N71"}, {"id": 58, "x": -6.331342140897773, "y": 11.917824407406618, "label": "N58"}, {"id": 20, "x": -0.03629794323788972, "y": -3.1240910193745015, "label": "N20"}, {"id": 85, "x": 3.5969656593330828, "y": -26.38345902226854, "label": "N85"}, {"id": 4, "x": 27.363963104849937, "y": 5.990649376741138, "label": "N4"}, {"id": 29, "x": 18.44475922358472, "y": 26.599433691258437, "label": "N29"}, {"id": 84, "x": -14.853719046350397, "y": -19.92825485124618, "label": "N84"}, {"id": 32, "x": 20.914278395010367, "y": 20.1596616598756, "label": "N32"}, {"id": 30, "x": -7.815774506218802, "y": -0.024516221619770132, "label": "N30"}, {"id": 70, "x": 23.975126148179303, "y": -41.34648341820528, "label": "N70"}, {"id": 11, "x": 7.169402894495261, "y": -9.140378690737473, "label": "N11"}, {"id": 90, "x": 76.13439762258761, "y": -18.059928173072695, "label": "N90"}, {"id": 91, "x": 11.842256854873874, "y": 15.308756934167137, "label": "N91"}, {"id": 24, "x": 10.213031856146097, "y": 36.7784821627825, "label": "N24"}, {"id": 12, "x": 9.546624266799824, "y": 17.256830777927387, "label": "N12"}, {"id": 23, "x": 16.272630706365103, "y": 5.703226046937679, "label": "N23"}, {"id": 15, "x": -16.136646262869252, "y": -37.13497439131873, "label": "N15"}, {"id": 67, "x": 4.414861632612993, "y": -7.07420033637637, "label": "N67"}, {"id": 48, "x": 7.555585501648132, "y": -26.873626627744663, "label": "N48"}, {"id": 88, "x": 31.840319878004898, "y": -23.800262258205326, "label": "N88"}, {"id": 98, "x": -14.323920279682838, "y": -1.1951409624076899, "label": "N98"}, {"id": 39, "x": 30.058551182302892, "y": 6.123488945647806, "label": "N39"}, {"id": 68, "x": -6.123571145810674, "y": -0.5346630899733583, "label": "N68"}, {"id": 92, "x": -28.843825803518207, "y": 13.839808584184363, "label": "N92"}, {"id": 33, "x": 7.45591754884566, "y": -4.579598466370254, "label": "N33"}, {"id": 9, "x": 3.8387305174115207, "y": 26.68307758541391, "label": "N9"}, {"id": 87, "x": -58.3251083356757, "y": -12.174291115169945, "label": "N87"}, {"id": 99, "x": -17.28314688347498, "y": -18.73688937395188, "label": "N99"}, {"id": 42, "x": -11.87509426344026, "y": -30.080960059196, "label": "N42"}, {"id": 57, "x": -36.81040000676665, "y": -15.36602578041638, "label": "N57"}, {"id": 54, "x": -9.38435178661578, "y": 19.75383853085941, "label": "N54"}, {"id": 56, "x": -17.45027595997135, "y": -3.697339451359121, "label": "N56"}, {"id": 61, "x": -3.3534863098128023, "y": 21.505653735898004, "label": "N61"}, {"id": 13, "x": -34.41959697622981, "y": 28.12588728256263, "label": "N13"}, {"id": 102, "x": -33.800856126886, "y": -11.943065847236438, "label": "N102"}, {"id": 53, "x": 18.05899092452136, "y": 27.081519719959392, "label": "N53"}, {"id": 55, "x": -21.06797940729136, "y": -5.142445322919318, "label": "N55"}, {"id": 82, "x": -5.679913495798831, "y": 27.97960285848838, "label": "N82"}, {"id": 62, "x": 20.406334584006462, "y": -32.82903485631741, "label": "N62"}], "edges": [{"source": 6, "target": 18}, {"source": 13, "target": 33}, {"source": 7, "target": 26}, {"source": 10, "target": 43}, {"source": 18, "target": 26}, {"source": 7, "target": 35}, {"source": 1, "target": 49}, {"source": 20, "target": 29}, {"source": 23, "target": 25}, {"source": 0, "target": 5}, {"source": 31, "target": 38}, {"source": 34, "target": 37}, {"source": 31, "target": 47}, {"source": 12, "target": 43}, {"source": 4, "target": 39}, {"source": 14, "target": 49}, {"source": 36, "target": 46}, {"source": 15, "target": 23}, {"source": 10, "target": 36}, {"source": 13, "target": 35}, {"source": 15, "target": 32}, {"source": 26, "target": 32}, {"source": 7, "target": 28}, {"source": 25, "target": 43}, {"source": 20, "target": 22}, {"source": 3, "target": 24}, {"source": 2, "target": 4}, {"source": 0, "target": 7}, {"source": 20, "target": 49}, {"source": 13, "target": 19}, {"source": 36, "target": 48}, {"source": 13, "target": 28}, {"source": 41, "target": 44}, {"source": 16, "target": 24}, {"source": 7, "target": 21}, {"source": 8, "target": 41}, {"source": 11, "target": 37}, {"source": 25, "target": 36}, {"source": 2, "target": 34}, {"source": 7, "target": 30}, {"source": 38, "target": 39}, {"source": 31, "target": 33}, {"source": 22, "target": 30}, {"source": 40, "target": 45}, {"source": 5, "target": 23}, {"source": 31, "target": 42}, {"source": 5, "target": 32}, {"source": 27, "target": 29}, {"source": 3, "target": 44}, {"source": 36, "target": 41}, {"source": 13, "target": 21}, {"source": 15, "target": 18}, {"source": 27, "target": 38}, {"source": 8, "target": 34}, {"source": 42, "target": 45}, {"source": 18, "target": 23}, {"source": 33, "target": 42}, {"source": 22, "target": 32}, {"source": 14, "target": 28}, {"source": 5, "target": 25}, {"source": 40, "target": 47}, {"source": 4, "target": 45}, {"source": 36, "target": 43}, {"source": 1, "target": 21}, {"source": 17, "target": 39}, {"source": 33, "target": 35}, {"source": 1, "target": 30}, {"source": 42, "target": 47}, {"source": 2, "target": 47}, {"source": 43, "target": 48}, {"source": 14, "target": 21}, {"source": 5, "target": 18}, {"source": 12, "target": 33}, {"source": 29, "target": 49}, {"source": 18, "target": 46}, {"source": 4, "target": 38}, {"source": 1, "target": 14}, {"source": 4, "target": 47}, {"source": 24, "target": 25}, {"source": 2, "target": 31}, {"source": 8, "target": 47}, {"source": 9, "target": 46}, {"source": 6, "target": 22}, {"source": 20, "target": 30}, {"source": 24, "target": 46}, {"source": 23, "target": 26}, {"source": 21, "target": 29}, {"source": 38, "target": 45}, {"source": 4, "target": 31}, {"source": 1, "target": 7}, {"source": 34, "target": 41}, {"source": 8, "target": 31}, {"source": 19, "target": 31}, {"source": 11, "target": 27}, {"source": 25, "target": 26}, {"source": 16, "target": 23}, {"source": 2, "target": 33}, {"source": 6, "target": 15}, {"source": 30, "target": 49}, {"source": 9, "target": 48}, {"source": 11, "target": 45}, {"source": 2, "target": 42}, {"source": 12, "target": 19}, {"source": 18, "target": 32}, {"source": 24, "target": 48}, {"source": 38, "target": 47}, {"source": 10, "target": 12}, {"source": 2, "target": 8}, {"source": 17, "target": 27}, {"source": 8, "target": 33}, {"source": 19, "target": 33}, {"source": 8, "target": 42}, {"source": 19, "target": 42}, {"source": 11, "target": 38}, {"source": 11, "target": 47}, {"source": 41, "target": 48}, {"source": 3, "target": 9}, {"source": 5, "target": 6}, {"source": 6, "target": 26}, {"source": 18, "target": 25}, {"source": 38, "target": 40}, {"source": 4, "target": 17}, {"source": 21, "target": 33}, {"source": 16, "target": 46}, {"source": 0, "target": 13}, {"source": 10, "target": 23}, {"source": 1, "target": 20}, {"source": 14, "target": 39}, {"source": 2, "target": 19}, {"source": 17, "target": 38}, {"source": 27, "target": 39}, {"source": 3, "target": 48}, {"source": 17, "target": 47}, {"source": 9, "target": 43}, {"source": 11, "target": 40}, {"source": 15, "target": 22}, {"source": 29, "target": 30}, {"source": 38, "target": 42}, {"source": 21, "target": 35}, {"source": 8, "target": 19}, {"source": 19, "target": 28}, {"source": 10, "target": 25}, {"source": 34, "target": 47}, {"source": 3, "target": 41}, {"source": 17, "target": 40}, {"source": 45, "target": 47}, {"source": 9, "target": 36}, {"source": 41, "target": 43}, {"source": 7, "target": 20}, {"source": 24, "target": 36}, {"source": 6, "target": 30}, {"source": 7, "target": 29}, {"source": 21, "target": 28}, {"source": 44, "target": 48}, {"source": 8, "target": 12}, {"source": 11, "target": 17}, {"source": 28, "target": 33}, {"source": 23, "target": 46}, {"source": 0, "target": 26}, {"source": 3, "target": 43}, {"source": 4, "target": 42}, {"source": 17, "target": 42}, {"source": 37, "target": 45}, {"source": 0, "target": 35}, {"source": 15, "target": 26}, {"source": 16, "target": 25}, {"source": 7, "target": 22}, {"source": 26, "target": 35}, {"source": 6, "target": 32}, {"source": 10, "target": 48}, {"source": 2, "target": 44}, {"source": 25, "target": 46}, {"source": 5, "target": 15}, {"source": 31, "target": 34}, {"source": 7, "target": 49}, {"source": 14, "target": 27}, {"source": 3, "target": 36}, {"source": 28, "target": 35}, {"source": 37, "target": 38}, {"source": 0, "target": 28}, {"source": 37, "target": 47}, {"source": 6, "target": 7}, {"source": 16, "target": 18}, {"source": 1, "target": 29}, {"source": 43, "target": 44}, {"source": 10, "target": 41}, {"source": 16, "target": 36}, {"source": 14, "target": 20}, {"source": 29, "target": 39}, {"source": 23, "target": 32}, {"source": 14, "target": 29}, {"source": 5, "target": 26}, {"source": 34, "target": 44}, {"source": 9, "target": 24}, {"source": 0, "target": 21}, {"source": 12, "target": 41}, {"source": 37, "target": 40}], "triangles": [[0, 5, 26], [0, 7, 21], [0, 7, 26], [0, 7, 28], [0, 7, 35], [0, 13, 21], [0, 13, 28], [0, 13, 35], [0, 21, 28], [0, 21, 35], [0, 26, 35], [0, 28, 35], [1, 7, 20], [1, 7, 21], [1, 7, 29], [1, 7, 30], [1, 7, 49], [1, 14, 20], [1, 14, 21], [1, 14, 29], [1, 14, 49], [1, 20, 29], [1, 20, 30], [1, 20, 49], [1, 21, 29], [1, 29, 30], [1, 29, 49], [1, 30, 49], [2, 4, 31], [2, 4, 42]], "stats": {"total_nodes": 50, "total_edges": 197, "total_triangles": 268, "showing_triangles": 30}};
+
+document.getElementById('nNodes').textContent = data.stats.total_nodes;
+document.getElementById('nEdges').textContent = data.stats.total_edges;
+document.getElementById('nTris').textContent = data.stats.total_triangles + ` (显示前30)`;
+
+const svg = document.getElementById('canvas');
+const W = window.innerWidth, H = window.innerHeight;
+const cx = W/2, cy = H/2;
+
+// Center coordinates
+const xs = data.nodes.map(n=>n.x), ys = data.nodes.map(n=>n.y);
+const mx = (Math.min(...xs)+Math.max(...xs))/2;
+const my = (Math.min(...ys)+Math.max(...ys))/2;
+
+// Draw triangles
+const triG = document.createElementNS('http://www.w3.org/2000/svg','g');
+svg.appendChild(triG);
+data.triangles.forEach(tri => {
+  const pts = tri.map(idx => {
+    const n = data.nodes[idx];
+    return `${cx + n.x - mx},${cy + n.y - my}`;
+  }).join(' ');
+  const poly = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+  poly.setAttribute('points', pts);
+  poly.setAttribute('class','triangle-fill');
+  triG.appendChild(poly);
+});
+
+// Draw edges
+const edgeG = document.createElementNS('http://www.w3.org/2000/svg','g');
+svg.appendChild(edgeG);
+data.edges.forEach(e => {
+  const s = data.nodes[e.source], t = data.nodes[e.target];
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1', cx + s.x - mx);
+  line.setAttribute('y1', cy + s.y - my);
+  line.setAttribute('x2', cx + t.x - mx);
+  line.setAttribute('y2', cy + t.y - my);
+  line.setAttribute('class','edge');
+  edgeG.appendChild(line);
+});
+
+// Draw nodes
+const tooltip = document.getElementById('tooltip');
+const nodeG = document.createElementNS('http://www.w3.org/2000/svg','g');
+svg.appendChild(nodeG);
+
+// Count triangles per node
+const triCount = {};
+data.triangles.forEach(tri => {
+  tri.forEach(idx => { triCount[idx] = (triCount[idx]||0) + 1; });
+});
+
+data.nodes.forEach((n, idx) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  const r = 3 + Math.min(triCount[idx]||0, 10) * 0.8;
+  const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  circle.setAttribute('cx', cx + n.x - mx);
+  circle.setAttribute('cy', cy + n.y - my);
+  circle.setAttribute('r', r);
+  circle.setAttribute('class','node');
+  if (n.id === 100) { circle.setAttribute('fill','#ff6b6b'); circle.setAttribute('r', r+3); }
+  
+  circle.addEventListener('mouseover', (e) => {
+    tooltip.style.display = 'block';
+    tooltip.innerHTML = `<b style="color:#7fdbff">节点 #${n.id}</b><br>参与三角: ${triCount[idx]||0} 个`;
+    tooltip.style.left = e.pageX + 12 + 'px';
+    tooltip.style.top = e.pageY - 10 + 'px';
+  });
+  circle.addEventListener('mouseout', () => { tooltip.style.display = 'none'; });
+  
+  const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+  label.setAttribute('x', cx + n.x - mx);
+  label.setAttribute('y', cy + n.y - my - r - 3);
+  label.setAttribute('class','node-label');
+  label.textContent = n.label;
+  if (n.id === 100) { label.setAttribute('fill','#ff6b6b'); label.setAttribute('font-size','11px'); }
+  
+  g.appendChild(circle);
+  g.appendChild(label);
+  nodeG.appendChild(g);
+});
+</script>
+</body>
+</html>

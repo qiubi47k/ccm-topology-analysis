@@ -1,0 +1,10 @@
+name = "ccm_bridge"
+version = "0.1.0"
+defaultTargets = ["ccm_bridge"]
+
+[[lean_lib]]
+name = "CcmBridge"
+
+[[lean_exe]]
+name = "ccm_bridge"
+root = "Main"
